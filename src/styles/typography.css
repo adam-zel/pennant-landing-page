@@ -68,8 +68,8 @@
 
 .pennant-display-section--footer {
   flex: 1;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  text-align: center;
   font-size: clamp(2rem, 3.5vw + 1rem, 4.5rem);
   line-height: 0.89;
 }
