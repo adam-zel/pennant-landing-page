@@ -1,6 +1,6 @@
 # Pennant - Landing Page
 
-Responsive React marketing page with a live WebGL baseball field (see `docs/specs/pennant-field-prompt.md`) and Paper-spec typography/copy.
+Full-scroll marketing landing for Pennant, matching the Paper design (static `#101F18` background, exported phone mockups, App Store QR CTAs). See `docs/plans/2026-07-06-001-feat-pennant-full-landing-redesign-plan.md`.
 
 ## Setup
 
@@ -10,6 +10,12 @@ npm run dev
 ```
 
 Open the URL Vite prints (usually `http://localhost:5173`).
+
+Optional env for local dev (production builds require this):
+
+```bash
+export VITE_APP_STORE_URL="https://apps.apple.com/app/your-app-id"
+```
 
 ## Scripts
 
@@ -21,11 +27,12 @@ Open the URL Vite prints (usually `http://localhost:5173`).
 ## Fonts
 
 - **Display:** `Job Clarendon Variable` is referenced from `/fonts/JobClarendon-Variable.woff2`. Add your licensed file under `public/fonts/` (see `public/fonts/README.txt`). Until then, **Fraunces** from Google Fonts (linked in `index.html`) is the fallback.
-- **Body:** SF Pro on Apple via the system stack; other platforms use `system-ui` / Segoe UI.
+- **Section labels:** Inter (Google Fonts, linked in `index.html`).
 
-## Theme
+## Routes
 
-Day/night is stored under `localStorage['pennant.theme']` and mirrored on `<html data-theme="night">`.
+- `/` — landing page
+- `/privacy` — privacy policy (boilerplate copy in `src/privacyCopy.ts`)
 
 ## Deploy on Cloudflare Pages
 
@@ -37,7 +44,7 @@ This site is a static Vite build. Use **[Cloudflare Pages](https://developers.cl
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
    - **Root directory:** `/` (repository root)
-4. Under **Environment variables** (production), add **`NODE_VERSION`** = `22` (or rely on the repo `.nvmrc`).
+4. Under **Environment variables** (production), add **`NODE_VERSION`** = `22` (or rely on the repo `.nvmrc`) and **`VITE_APP_STORE_URL`** = your App Store listing URL.
 5. Save and deploy. Assign your domain under the project’s **Custom domains** when ready.
 
 Optional: install [Wrangler](https://developers.cloudflare.com/workers/wrangler/) and run `npx wrangler pages deploy dist` for manual uploads without Git.

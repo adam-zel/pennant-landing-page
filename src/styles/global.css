@@ -1,12 +1,15 @@
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --pennant-bg-day: #0f1f17;
-  --pennant-bg-night: #030906;
+  --pennant-bg: #101f18;
+  --pennant-bg-cell: #101f19;
   --pennant-cream: #fefae0;
-  --fg: rgba(255, 255, 255, 0.96);
-  --fg-soft: rgba(255, 255, 255, 0.78);
-  --line: rgba(255, 255, 255, 0.18);
-  --transition-theme: background-color 600ms var(--ease-out);
+  --pennant-cream-muted: #fefae08f;
+  --pennant-grid-line: rgba(254, 250, 224, 0.05);
+  --pennant-qr-bg: #1d392a;
+  --pennant-qr-border: rgba(254, 250, 224, 0.12);
+  --pennant-page-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --pennant-content-max: 976px;
+  --pennant-artboard-max: 90rem;
 }
 
 *,
@@ -26,160 +29,113 @@ body {
 }
 
 body {
-  background-color: var(--pennant-bg-day);
-  color: var(--fg);
-  transition: var(--transition-theme);
+  position: relative;
+  background-color: var(--pennant-bg);
+  color: var(--pennant-cream);
   cursor: default;
 }
 
-html[data-theme="night"] body {
-  background-color: var(--pennant-bg-night);
-}
-
-#root {
-  min-height: 100vh;
-}
-
-/* z=0 field — matches pennant-landing.html */
-.pennant-field-canvas {
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("/images/noise.svg");
+  background-repeat: repeat;
+  background-size: 320px 320px;
 }
 
-/* z=1 vignette */
-.pennant-vignette {
-  position: fixed;
-  inset: 0;
+#root {
+  position: relative;
   z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 110% 90% at 50% 35%,
-    transparent 0%,
-    transparent 65%,
-    rgba(0, 0, 0, 0.28) 100%
-  );
+  min-height: 100vh;
 }
 
-/* z=2 grain — same SVG as reference (256², 3 octaves) */
-.pennant-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>");
-  background-size: 220px 220px;
+.pennant-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: transparent;
 }
 
-/* z=5 overlay — flex-centered hero column; scrolls when content exceeds viewport */
-.pennant-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(1.25rem, 5vw, 2.5rem);
-  padding-top: clamp(3rem, 10vh, 4rem);
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.pennant-overlay__inner {
-  pointer-events: auto;
-  width: min(394px, 100%);
+.pennant-page__inner {
+  position: relative;
+  z-index: 1;
+  width: min(var(--pennant-content-max), 100%);
+  margin-inline: auto;
+  padding: var(--pennant-page-gutter);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-  flex-shrink: 0;
+  gap: clamp(4rem, 10vw, 7rem);
 }
 
-/* Paper “Coming Soon” / matchup frame — allow vertically offset center column */
-.pennant-matchup-shell {
-  display: flex;
-  justify-content: flex-start;
-  width: fit-content;
-  max-width: 100%;
-  align-self: flex-start;
-  padding: 0;
-  border-radius: 4px;
-  background-color: #0f1f17;
-  border: 0.5px solid rgba(254, 250, 224, 0.12);
-  box-shadow: inset -1px 2px 2px rgba(0, 0, 0, 0.56);
-  overflow: visible;
+.pennant-page__inner--narrow {
+  max-width: 42rem;
 }
 
-/* z=10 theme toggle — matches reference */
-.pennant-theme-toggle {
-  position: fixed;
-  z-index: 10;
-  top: clamp(20px, 3.5vw, 36px);
-  right: clamp(20px, 3.5vw, 36px);
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--fg-soft);
-  cursor: pointer;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    background 200ms var(--ease-out),
-    border-color 200ms var(--ease-out),
-    transform 160ms var(--ease-out),
-    color 200ms var(--ease-out);
+.pennant-privacy-title {
+  margin: 0 0 1.5rem;
+  font-family:
+    "Job Clarendon Variable",
+    "Fraunces",
+    ui-serif,
+    Georgia,
+    serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 400;
+  font-synthesis: none;
+  font-feature-settings: "ss03", "ss04", "ss07";
+  font-variation-settings:
+    "wght" var(--pennant-clarendon-wght-display),
+    "wdth" var(--pennant-clarendon-wdth-display);
+  color: var(--pennant-cream);
 }
 
-.pennant-theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.32);
-  color: var(--fg);
+.pennant-privacy-section + .pennant-privacy-section {
+  margin-top: 2rem;
 }
 
-.pennant-theme-toggle:focus-visible {
-  outline: 2px solid var(--pennant-cream);
-  outline-offset: 3px;
+.pennant-privacy-back {
+  margin-top: 3rem;
 }
 
-.pennant-theme-toggle:active {
-  transform: scale(0.92);
+.pennant-privacy-link {
+  color: var(--pennant-cream-muted);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
 }
 
-.pennant-theme-toggle svg {
-  width: 15px;
-  height: 15px;
+.pennant-footer__privacy {
+  color: var(--pennant-cream);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-align: right;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
+  letter-spacing: -0.182px;
+  line-height: 1.5;
 }
 
-.pennant-theme-toggle .ico-sun {
-  display: none;
-}
-
-.pennant-theme-toggle .ico-moon {
-  display: block;
-}
-
-html[data-theme="night"] .pennant-theme-toggle .ico-sun {
-  display: block;
-}
-
-html[data-theme="night"] .pennant-theme-toggle .ico-moon {
-  display: none;
+.pennant-privacy-link:hover,
+.pennant-footer__privacy:hover {
+  color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body {
-    transition-duration: 0.01ms;
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .pennant-animated-title {
+    visibility: visible;
+  }
+
+  .text-animation-unit:not(.space):not(.line) {
+    will-change: auto;
   }
 }

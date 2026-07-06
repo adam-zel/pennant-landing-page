@@ -1,6 +1,9 @@
 /// <reference types="vite/client" />
 
-declare module "*.glsl?raw" {
-  const src: string;
-  export default src;
+interface ImportMetaEnv {
+  readonly VITE_APP_STORE_URL?: string;
+}
+
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
 }
