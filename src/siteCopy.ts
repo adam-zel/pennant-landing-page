@@ -36,6 +36,8 @@ export const FEATURES = {
 
 export const PITCH_BY_PITCH = {
   headline: "Pitch by pitch",
+  bodyCopy:
+    "Follow each at bat as it happens. Every pitch is plotted on the strike zone with its type and speed, from first pitch to the final out.",
   imageSrc: "/images/mockup-pitch-tilted.webp",
   grid: [
     {

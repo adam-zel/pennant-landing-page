@@ -9,6 +9,7 @@ describe("PitchByPitchSection", () => {
     expect(
       screen.getByRole("heading", { name: /pitch by pitch/i }),
     ).toBeInTheDocument();
+    expect(screen.getByText(PITCH_BY_PITCH.bodyCopy)).toBeInTheDocument();
     for (const item of PITCH_BY_PITCH.grid) {
       expect(screen.getByText(item.lead, { exact: false })).toBeInTheDocument();
       expect(screen.getByText(item.body, { exact: false })).toBeInTheDocument();

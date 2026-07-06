@@ -187,6 +187,18 @@
   gap: 2rem;
 }
 
+.pennant-pitch-section__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.pennant-pitch-section__body {
+  margin: 0;
+}
+
 .pennant-pitch-section__mockup-shell {
   display: flex;
   justify-content: center;
