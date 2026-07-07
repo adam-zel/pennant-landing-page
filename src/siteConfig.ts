@@ -6,8 +6,8 @@ function resolveAppStoreUrl(): string {
   if (fromEnv) return fromEnv;
 
   if (import.meta.env.PROD) {
-    throw new Error(
-      "VITE_APP_STORE_URL must be set for production builds.",
+    console.warn(
+      "VITE_APP_STORE_URL is not set; App Store links use the dev placeholder.",
     );
   }
 
