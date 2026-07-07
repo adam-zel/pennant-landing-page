@@ -1,6 +1,7 @@
 import { ASSETS, FOOTER } from "../../siteCopy";
 import { AnimatedDisplayTitle } from "./AnimatedDisplayTitle";
 import { QrLink } from "./QrLink";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function FooterSection() {
   return (
@@ -27,15 +28,17 @@ export function FooterSection() {
           variant="footer"
         />
       </div>
-      <div className="pennant-footer__details">
-        <div className="pennant-footer__divider" aria-hidden />
-        <div className="pennant-footer__meta">
-          <p className="pennant-footer__attribution">{FOOTER.attribution}</p>
-          <a href="/privacy" className="pennant-footer__privacy">
-            {FOOTER.privacyLabel}
-          </a>
+      <ScrollReveal>
+        <div className="pennant-footer__details">
+          <div className="pennant-footer__divider" aria-hidden />
+          <div className="pennant-footer__meta">
+            <p className="pennant-footer__attribution">{FOOTER.attribution}</p>
+            <a href="/privacy" className="pennant-footer__privacy">
+              {FOOTER.privacyLabel}
+            </a>
+          </div>
         </div>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 }

@@ -1,6 +1,7 @@
 import { PITCH_BY_PITCH } from "../../siteCopy";
 import { AnimatedDisplayTitle } from "./AnimatedDisplayTitle";
 import { FeatureGrid } from "./FeatureGrid";
+import { ScrollReveal } from "./ScrollReveal";
 
 export function PitchByPitchSection() {
   return (
@@ -20,15 +21,17 @@ export function PitchByPitchSection() {
           {PITCH_BY_PITCH.bodyCopy}
         </p>
       </div>
-      <div className="pennant-pitch-section__mockup-shell" aria-hidden>
-        <img
-          src={PITCH_BY_PITCH.imageSrc}
-          alt=""
-          className="pennant-pitch-section__phone"
-          width={1024}
-          height={656}
-        />
-      </div>
+      <ScrollReveal>
+        <div className="pennant-pitch-section__mockup-shell" aria-hidden>
+          <img
+            src={PITCH_BY_PITCH.imageSrc}
+            alt=""
+            className="pennant-pitch-section__phone"
+            width={1024}
+            height={656}
+          />
+        </div>
+      </ScrollReveal>
       <FeatureGrid />
     </section>
   );

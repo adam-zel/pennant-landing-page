@@ -8,6 +8,7 @@
   --pennant-qr-bg: #1d392a;
   --pennant-qr-border: rgba(254, 250, 224, 0.12);
   --pennant-page-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --pennant-section-gap: clamp(4rem, 10vw, 7rem);
   --pennant-content-max: 976px;
   --pennant-artboard-max: 90rem;
 }
@@ -68,7 +69,7 @@ body::before {
   padding: var(--pennant-page-gutter);
   display: flex;
   flex-direction: column;
-  gap: clamp(4rem, 10vw, 7rem);
+  gap: var(--pennant-section-gap);
 }
 
 .pennant-page__inner--narrow {
@@ -137,5 +138,18 @@ body::before {
 
   .text-animation-unit:not(.space):not(.line) {
     will-change: auto;
+  }
+
+  .pennant-hero--animating .pennant-hero__phone,
+  .pennant-hero--animating .pennant-hero__icon,
+  .pennant-hero--animating .pennant-hero-body,
+  .pennant-hero--static .pennant-hero__phone,
+  .pennant-hero--static .pennant-hero__icon,
+  .pennant-hero--static .pennant-hero-body,
+  .pennant-scroll-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
   }
 }

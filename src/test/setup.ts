@@ -1,5 +1,15 @@
 import "@testing-library/jest-dom/vitest";
 
+type MediaQueryListMock = MediaQueryList & {
+  matches: boolean;
+};
+
+let reducedMotion = false;
+
+export function setReducedMotionPreference(matches: boolean) {
+  reducedMotion = matches;
+}
+
 class IntersectionObserverMock implements IntersectionObserver {
   readonly root: Element | Document | null = null;
   readonly rootMargin = "";
@@ -32,3 +42,18 @@ if (typeof globalThis.IntersectionObserver === "undefined") {
   globalThis.IntersectionObserver =
     IntersectionObserverMock as unknown as typeof IntersectionObserver;
 }
+
+Object.defineProperty(window, "matchMedia", {
+  writable: true,
+  value: (query: string): MediaQueryListMock => ({
+    matches:
+      query === "(prefers-reduced-motion: reduce)" ? reducedMotion : false,
+    media: query,
+    onchange: null,
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  }),
+});

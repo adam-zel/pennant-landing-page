@@ -1,5 +1,10 @@
 import { animate, cubicBezier } from "motion/react";
 import { createElement, useEffect, useMemo, useRef } from "react";
+import {
+  prefersReducedMotion,
+  TITLE_ENTER_DURATION_MS,
+  TITLE_ENTER_STAGGER_MS,
+} from "./heroLoadStoryboard";
 
 type AnimatedDisplayTitleProps = {
   id: string;
@@ -7,6 +12,7 @@ type AnimatedDisplayTitleProps = {
   as?: "h1" | "h2";
   variant?: "default" | "pitch" | "footer";
   trigger?: "load" | "inView";
+  initialDelayMs?: number;
 };
 
 type TextPart = {
@@ -20,12 +26,8 @@ type AnimationControl = {
   finished?: Promise<void>;
 };
 
-const ENTER_DURATION_MS = 700;
-const ENTER_STAGGER_MS = 70;
 const ENTER_EASE = cubicBezier(0.16, 1, 0.3, 1);
-const Y_TRAVEL_MULTIPLIER = 0.58;
-const Y_SOURCE_PX = 10;
-const Y_FROM_PX = Y_SOURCE_PX * Y_TRAVEL_MULTIPLIER;
+const Y_FROM_PX = 10 * 0.58;
 const INITIAL_DELAY_MAX_MS = 400;
 
 const VARIANT_CLASS: Record<
@@ -46,17 +48,11 @@ const WRAPPER_CLASS: Record<
   footer: "pennant-animated-title--footer",
 };
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 function materializeTransform(yPx: number) {
   return `translate3d(0, ${yPx}px, 0)`;
 }
+
+const REST_TRANSFORM = materializeTransform(0);
 
 function splitLines(text: string): TextPart[][] {
   return text.split("\n").map((line) => {
@@ -68,12 +64,6 @@ function splitLines(text: string): TextPart[][] {
   });
 }
 
-function sleep(ms: number) {
-  return new Promise<void>((resolve) => {
-    window.setTimeout(resolve, ms);
-  });
-}
-
 function getAnimatedWords(title: HTMLElement) {
   return Array.from(
     title.querySelectorAll<HTMLElement>(
@@ -82,50 +72,56 @@ function getAnimatedWords(title: HTMLElement) {
   );
 }
 
+function setWordStyles(
+  words: HTMLElement[],
+  opacity: string,
+  transform: string,
+) {
+  for (const word of words) {
+    word.style.opacity = opacity;
+    word.style.transform = transform;
+  }
+}
+
+function stopControls(controls: AnimationControl[]) {
+  for (const control of controls) {
+    control.stop?.();
+    control.cancel?.();
+  }
+}
+
 async function playEnterAnimation(
   title: HTMLElement,
   controls: AnimationControl[],
-  options: { useInitialDelay: boolean },
+  options: { useInitialDelay: boolean; initialDelayMs?: number },
 ) {
   const words = getAnimatedWords(title);
   if (words.length === 0) return;
 
   const initialDelayMs = options.useInitialDelay
-    ? Math.random() * INITIAL_DELAY_MAX_MS
+    ? (options.initialDelayMs ?? Math.random() * INITIAL_DELAY_MAX_MS)
     : 0;
 
-  if (initialDelayMs > 0) {
-    await sleep(initialDelayMs);
-  }
-
   const fromTransform = materializeTransform(Y_FROM_PX);
-  const toTransform = materializeTransform(0);
-
-  for (const word of words) {
-    word.style.opacity = "0";
-    word.style.transform = fromTransform;
-  }
+  setWordStyles(words, "0", fromTransform);
 
   const animation = animate(
     words,
     {
       opacity: [0, 1],
-      transform: [fromTransform, toTransform],
+      transform: [fromTransform, REST_TRANSFORM],
     },
     {
-      duration: ENTER_DURATION_MS / 1000,
-      delay: (index) => (initialDelayMs + index * ENTER_STAGGER_MS) / 1000,
+      duration: TITLE_ENTER_DURATION_MS / 1000,
+      delay: (index) =>
+        (initialDelayMs + index * TITLE_ENTER_STAGGER_MS) / 1000,
       ease: ENTER_EASE,
     },
   );
 
   controls.push(animation);
   await animation.finished;
-
-  for (const word of words) {
-    word.style.opacity = "1";
-    word.style.transform = toTransform;
-  }
+  setWordStyles(words, "1", REST_TRANSFORM);
 }
 
 export function AnimatedDisplayTitle({
@@ -134,6 +130,7 @@ export function AnimatedDisplayTitle({
   as = "h1",
   variant = "default",
   trigger = "load",
+  initialDelayMs,
 }: AnimatedDisplayTitleProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -150,9 +147,13 @@ export function AnimatedDisplayTitle({
 
     let cancelled = false;
     const controls: AnimationControl[] = [];
+    let observer: IntersectionObserver | undefined;
 
-    const reveal = () => {
-      container.classList.add("pennant-animated-title--ready");
+    const dispose = () => {
+      cancelled = true;
+      hasStartedRef.current = false;
+      observer?.disconnect();
+      stopControls(controls);
     };
 
     const start = async () => {
@@ -162,62 +163,40 @@ export function AnimatedDisplayTitle({
       await (document.fonts?.ready ?? Promise.resolve());
       if (cancelled) return;
 
-      const reducedMotion = prefersReducedMotion();
       const words = getAnimatedWords(title);
 
-      if (!reducedMotion && words.length > 0) {
-        const fromTransform = materializeTransform(Y_FROM_PX);
-        for (const word of words) {
-          word.style.opacity = "0";
-          word.style.transform = fromTransform;
-        }
+      if (!prefersReducedMotion() && words.length > 0) {
+        setWordStyles(words, "0", materializeTransform(Y_FROM_PX));
       }
 
-      reveal();
+      container.classList.add("pennant-animated-title--ready");
 
-      if (reducedMotion) return;
+      if (prefersReducedMotion()) return;
 
       try {
         await playEnterAnimation(title, controls, {
           useInitialDelay: trigger === "load",
+          initialDelayMs,
         });
       } catch {
-        const toTransform = materializeTransform(0);
-        for (const word of words) {
-          word.style.opacity = "1";
-          word.style.transform = toTransform;
-        }
+        setWordStyles(words, "1", REST_TRANSFORM);
       }
     };
 
     if (trigger === "load") {
       void start();
-      return () => {
-        cancelled = true;
-        hasStartedRef.current = false;
-        for (const control of controls) {
-          control.stop?.();
-          control.cancel?.();
-        }
-      };
+      return dispose;
     }
 
     if (typeof IntersectionObserver === "undefined") {
       void start();
-      return () => {
-        cancelled = true;
-        hasStartedRef.current = false;
-        for (const control of controls) {
-          control.stop?.();
-          control.cancel?.();
-        }
-      };
+      return dispose;
     }
 
-    const observer = new IntersectionObserver(
+    observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
+          observer?.disconnect();
           void start();
         }
       },
@@ -228,17 +207,8 @@ export function AnimatedDisplayTitle({
     );
 
     observer.observe(container);
-
-    return () => {
-      cancelled = true;
-      hasStartedRef.current = false;
-      observer.disconnect();
-      for (const control of controls) {
-        control.stop?.();
-        control.cancel?.();
-      }
-    };
-  }, [text, trigger]);
+    return dispose;
+  }, [text, trigger, initialDelayMs]);
 
   const headingClassName = [
     "pennant-display-section",

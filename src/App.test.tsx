@@ -7,7 +7,7 @@ describe("App", () => {
     render(<App />);
   });
 
-  it("renders landing page without WebGL canvas or theme toggle", () => {
+  it("renders landing page without legacy field canvas or theme toggle", () => {
     const { container } = render(<App />);
     expect(container.querySelector(".pennant-field-canvas")).toBeNull();
     expect(screen.queryByRole("button", { name: /theme/i })).toBeNull();
