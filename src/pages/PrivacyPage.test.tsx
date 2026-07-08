@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PrivacyPage } from "./PrivacyPage";
-import { PRIVACY_TITLE } from "../privacyCopy";
+import { PRIVACY_EFFECTIVE_DATE, PRIVACY_TITLE } from "../privacyCopy";
 
 describe("PrivacyPage", () => {
   it("renders policy content in a main landmark", () => {
@@ -10,6 +10,41 @@ describe("PrivacyPage", () => {
     expect(
       screen.getByRole("heading", { name: PRIVACY_TITLE }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/placeholder copy/i)).toBeInTheDocument();
+    expect(screen.getByText(`Effective Date: ${PRIVACY_EFFECTIVE_DATE}`)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Analytics & Tracking" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/placeholder copy/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "hello@pnnt.app" })).toHaveAttribute(
+      "href",
+      "mailto:hello@pnnt.app",
+    );
+    expect(screen.getByRole("link", { name: "Back to Pennant" })).toHaveAttribute(
+      "href",
+      "/",
+    );
+  });
+
+  it("renders data collection bullet list items", () => {
+    render(<PrivacyPage />);
+    const dataCollection = screen.getByRole("heading", { name: "Data Collection" })
+      .closest("section");
+    expect(dataCollection).not.toBeNull();
+    const list = dataCollection!.querySelector(".pennant-privacy-list");
+    expect(list).not.toBeNull();
+    expect(list!.querySelectorAll("li")).toHaveLength(3);
+    expect(list!.textContent).toMatch(/device push token/i);
+    expect(list!.textContent).toMatch(/favourite team/i);
+    expect(list!.textContent).toMatch(/notification preferences/i);
+  });
+
+  it("renders hostname references as code elements", () => {
+    render(<PrivacyPage />);
+    const codeElements = screen.getAllByText("notifications.pnnt.app");
+    expect(codeElements).toHaveLength(2);
+    codeElements.forEach((element) => {
+      expect(element.tagName).toBe("CODE");
+    });
+    expect(screen.getByText("statsapi.mlb.com").tagName).toBe("CODE");
   });
 });
