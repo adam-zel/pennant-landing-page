@@ -30,17 +30,21 @@ body {
 }
 
 body {
-  position: relative;
-  background-color: var(--pennant-bg);
   color: var(--pennant-cream);
   cursor: default;
 }
 
-body::before {
-  content: "";
+.pennant-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
+  background-color: var(--pennant-bg);
+}
+
+.pennant-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
   pointer-events: none;
   opacity: 0.22;
   mix-blend-mode: soft-light;
@@ -51,7 +55,7 @@ body::before {
 
 #root {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   min-height: 100vh;
 }
 
