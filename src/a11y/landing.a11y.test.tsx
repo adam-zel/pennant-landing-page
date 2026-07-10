@@ -1,20 +1,22 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { ThemeToggle } from "../components/ThemeToggle";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { LandingPage } from "../pages/LandingPage";
 
-describe("ThemeToggle a11y", () => {
-  it("exposes aria-pressed and toggles", () => {
-    const onToggle = vi.fn();
-    const { rerender } = render(
-      <ThemeToggle theme="day" onToggle={onToggle} />,
+describe("landing a11y", () => {
+  it("exposes a single h1 and main landmark", () => {
+    render(<LandingPage />);
+    expect(screen.getByRole("main")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  });
+
+  it("keeps decorative mockups aria-hidden", () => {
+    const { container } = render(<LandingPage />);
+    const decorativeImages = container.querySelectorAll(
+      "img[aria-hidden='true']",
     );
-    const btn = screen.getByRole("button", { name: /switch to night/i });
-    expect(btn).toHaveAttribute("aria-pressed", "false");
-    fireEvent.click(btn);
-    expect(onToggle).toHaveBeenCalledTimes(1);
-
-    rerender(<ThemeToggle theme="night" onToggle={onToggle} />);
-    const btnNight = screen.getByRole("button", { name: /switch to day/i });
-    expect(btnNight).toHaveAttribute("aria-pressed", "true");
+    expect(decorativeImages.length).toBeGreaterThan(0);
+    decorativeImages.forEach((img) => {
+      expect(img.getAttribute("tabindex")).not.toBe("0");
+    });
   });
 });

@@ -1,97 +1,87 @@
 /*
   Job Clarendon Variable (wdth, wght): shipped as JobClarendonVariable-Testing.ttf in public/fonts/.
+  Paper axis ranges: wght 1–900, wdth 25–50 (ultra-condensed = wdth 50).
   Fraunces (index.html) is the editorial fallback when local/embedded face is unavailable.
-  Hero wordmark/display use wdth 50; matchup row stays narrower (wdth 35) via tokens below.
 */
 @font-face {
   font-family: "Job Clarendon Variable";
   src:
     local("Job Clarendon Variable"),
     url("/fonts/JobClarendonVariable-Testing.ttf") format("truetype");
-  font-weight: 100 900;
-  font-stretch: 50% 200%;
+  font-weight: 1 900;
+  font-stretch: 25% 50%;
   font-display: swap;
 }
 
 :root {
-  --pennant-clarendon-wdth-hero: 50;
-  --pennant-clarendon-wdth-matchup: 35;
+  --pennant-clarendon-wdth-display: 50;
+  --pennant-clarendon-wght-display: 600;
 }
 
-.pennant-display-stack {
+.pennant-display-section {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  /* h1 reset — spacing matches ~0.12em at 96px display size */
+  align-items: center;
+  gap: 0;
   margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: 1;
-  gap: 0.72rem;
   width: 100%;
-  text-align: left;
-}
-
-.pennant-wordmark {
+  text-align: center;
   font-family:
     "Job Clarendon Variable",
     "Fraunces",
     ui-serif,
     Georgia,
     serif;
-  font-stretch: ultra-condensed;
+  font-weight: 400;
+  font-synthesis: none;
+  font-feature-settings: "ss03", "ss04", "ss07";
   font-variation-settings:
-    "wght" 600,
-    "opsz" 72,
-    "wdth" var(--pennant-clarendon-wdth-hero);
-  font-feature-settings: "ss03", "ss04", "ss07";
-  font-size: clamp(1rem, 2vw + 0.75rem, 2rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--pennant-cream);
-  margin: 0;
-  text-align: left;
-  width: fit-content;
-}
-
-.pennant-display {
-  font-family:
-    "Job Clarendon Variable",
-    "Fraunces",
-    ui-serif,
-    Georgia,
-    serif;
-  font-stretch: ultra-condensed;
-  font-feature-settings: "ss03", "ss04", "ss07";
+    "wght" var(--pennant-clarendon-wght-display),
+    "wdth" var(--pennant-clarendon-wdth-display);
+  font-size: clamp(2.5rem, 4vw + 1.5rem, 4.5rem);
+  line-height: 0.89;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  font-size: clamp(2rem, 5vw + 2rem, 6rem);
-  line-height: 0.917;
-  letter-spacing: -0.03em;
   color: var(--pennant-cream);
-  margin: 0;
+  text-shadow: #00000080 0 4px 4px;
   text-wrap: balance;
-  text-align: left;
-  width: 100%;
 }
 
-.pennant-display--light {
-  font-variation-settings:
-    "wght" 300,
-    "opsz" 72,
-    "wdth" var(--pennant-clarendon-wdth-hero);
+@media (min-width: 1024px) {
+  .pennant-display-section {
+    font-size: 4.5rem;
+    line-height: 4rem;
+  }
 }
 
-/* Baseball + The Noise.: explicit Clarendon axes (wght 600, wdth 50) */
-.pennant-display--semibold {
-  font-weight: 600;
-  font-stretch: 50%;
-  font-variation-settings:
-    "wght" 600,
-    "opsz" 72,
-    "wdth" 50;
+.pennant-display-section--pitch {
+  font-size: clamp(2rem, 3vw + 1rem, 3.5rem);
+  line-height: 1;
 }
 
-.pennant-body {
+@media (min-width: 1024px) {
+  .pennant-display-section--pitch {
+    font-size: 3.5rem;
+    line-height: 3.5rem;
+  }
+}
+
+.pennant-display-section--footer {
+  flex: 1;
+  align-items: center;
+  text-align: center;
+  font-size: clamp(2rem, 3.5vw + 1rem, 4.5rem);
+  line-height: 0.89;
+}
+
+.pennant-display-section__line {
+  display: block;
+}
+
+.pennant-hero-body {
+  margin: 0;
+  max-width: 27.5rem;
+  text-align: center;
   font-family:
     -apple-system,
     BlinkMacSystemFont,
@@ -100,100 +90,41 @@
     system-ui,
     "Segoe UI",
     sans-serif;
-  font-size: clamp(0.9375rem, 2.8vw, 1rem);
-  /*
-    Paper `L2K-0`: SF Pro Light ~274. Variable axis works on Apple system fonts;
-    `font-weight: 300` backs older stacks that ignore `font-variation-settings`.
-  */
-  font-weight: 300;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 274;
   font-variation-settings: "wght" 274, "opsz" 17;
+  line-height: 1.2;
+  color: var(--pennant-cream);
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .pennant-hero-body {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+}
+
+.pennant-section-title {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 510;
+  font-variation-settings: "wght" 510;
+  letter-spacing: -0.24px;
+  line-height: 1.33;
+  color: var(--pennant-cream);
+  text-wrap: balance;
+}
+
+.pennant-section-body {
+  margin: 0.1875rem 0 0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
   line-height: 1.5;
-  color: var(--pennant-cream);
-  margin: 0;
-  max-width: 394px;
-  width: 100%;
-  text-align: left;
+  letter-spacing: -0.182px;
+  color: var(--pennant-cream-muted);
   text-wrap: pretty;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphenate-limit-chars: 6 3 3;
-  overflow-wrap: break-word;
-}
-
-.pennant-matchup {
-  --matchup-cell: clamp(36px, 10vw, 48px);
-  display: flex;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-/* Shared letter styling: static cells + solari halves */
-.pennant-matchup__cell,
-.pennant-matchup__solari-half {
-  font-family:
-    "Job Clarendon Variable",
-    "Fraunces",
-    ui-serif,
-    Georgia,
-    serif;
-  font-stretch: ultra-condensed;
-  font-variation-settings:
-    "wght" 500,
-    "opsz" 72,
-    "wdth" var(--pennant-clarendon-wdth-matchup);
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  line-height: 1;
-  color: var(--pennant-cream);
-  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.48);
-}
-
-.pennant-matchup__cell {
-  width: var(--matchup-cell);
-  height: var(--matchup-cell);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-/* Split-flap second “O”: four-column solari reference */
-.pennant-matchup__solari {
-  width: var(--matchup-cell);
-  height: var(--matchup-cell);
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.pennant-matchup__solari-half {
-  flex: 1 1 0;
-  min-height: 0;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-}
-
-.pennant-matchup__solari-half--top {
-  align-items: flex-end;
-}
-
-.pennant-matchup__solari-half--bottom {
-  align-items: flex-start;
-}
-
-.pennant-matchup__solari-crease {
-  flex: 0 0 1px;
-  background-color: rgba(0, 0, 0, 0.42);
-}
-
-/* Thin vertical slot dividers */
-.pennant-matchup__divider {
-  width: 1px;
-  flex-shrink: 0;
-  align-self: stretch;
-  background-color: #1a281c;
 }

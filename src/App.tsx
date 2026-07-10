@@ -1,54 +1,34 @@
-import { useEffect, useState } from "react";
-import { LandingOverlay } from "./components/LandingOverlay";
-import { ThemeToggle, type Theme } from "./components/ThemeToggle";
-import { FieldCanvas } from "./field/FieldCanvas";
-import { THEME_STORAGE_KEY } from "./field/math";
+import { useSyncExternalStore } from "react";
+import { LandingPage } from "./pages/LandingPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
+import { getRoute } from "./routing";
 import "./styles/global.css";
 
-function readTheme(): Theme {
-  try {
-    const v = localStorage.getItem(THEME_STORAGE_KEY);
-    if (v === "night") return "night";
-  } catch {
-    /* ignore */
-  }
-  return "day";
+function subscribeToPathname(onStoreChange: () => void) {
+  window.addEventListener("popstate", onStoreChange);
+  return () => window.removeEventListener("popstate", onStoreChange);
+}
+
+function getPathnameSnapshot() {
+  return window.location.pathname;
+}
+
+function getServerPathnameSnapshot() {
+  return "/";
 }
 
 export default function App() {
-  const [theme, setTheme] = useState<Theme>(() => readTheme());
-  const [timeScale, setTimeScale] = useState(1);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.setAttribute("data-theme", theme === "night" ? "night" : "day");
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      /* ignore */
-    }
-  }, [theme]);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => setTimeScale(mq.matches ? 0.12 : 1);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
-
-  const nightTarget = theme === "night" ? 1 : 0;
-
-  return (
-    <>
-      <FieldCanvas nightTarget={nightTarget} timeScale={timeScale} />
-      <div className="pennant-vignette" aria-hidden />
-      <div className="pennant-grain" aria-hidden />
-      <LandingOverlay />
-      <ThemeToggle
-        theme={theme}
-        onToggle={() => setTheme((t) => (t === "day" ? "night" : "day"))}
-      />
-    </>
+  const pathname = useSyncExternalStore(
+    subscribeToPathname,
+    getPathnameSnapshot,
+    getServerPathnameSnapshot,
   );
+
+  const route = getRoute(pathname);
+
+  if (route === "privacy") {
+    return <PrivacyPage />;
+  }
+
+  return <LandingPage />;
 }
