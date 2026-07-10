@@ -19,7 +19,6 @@ export type PrivacySection = {
 
 const t = (value: string): PrivacyInlineSegment => ({ type: "text", value });
 const strong = (value: string): PrivacyInlineSegment => ({ type: "strong", value });
-const code = (value: string): PrivacyInlineSegment => ({ type: "code", value });
 const link = (label: string, href: string): PrivacyInlineSegment => ({
   type: "link",
   label,
@@ -40,7 +39,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     blocks: [
       p(
         t(
-          "Pennant is a baseball companion app built by Adam Zelinski. We keep data collection to a minimum. Pennant has no accounts, no sign-up, and no login. Most of your preferences stay on your device. The only information we receive is what's needed to send optional push notifications you turn on in Settings.",
+          "Pennant is a baseball companion app. There are no accounts, no sign-up, and no login. Most preferences stay on your device. The only information we receive is what we need to send optional push notifications you turn on in Settings.",
         ),
       ),
     ],
@@ -50,39 +49,32 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     blocks: [
       p(
         t(
-          "Pennant does not collect your name, email address, phone number, location, contacts, or any other information that identifies you personally.",
+          "Pennant does not collect your name, email address, phone number, location, contacts, or other information that identifies you by name.",
         ),
       ),
       p(
-        t("If you "),
-        strong("do not"),
         t(
-          " enable push notifications, we do not receive or store any information from your device.",
+          "If you do not enable push notifications, we do not receive or store information from your device.",
         ),
       ),
-      p(t("If you "), strong("enable"), t(" push notifications, we collect and store:")),
+      p(t("If you enable push notifications, we collect and store:")),
       ul(
         [
-          t("Your "),
-          strong("device push token"),
-          t(
-            " — a unique identifier Apple assigns to your device so alerts can be delivered",
-          ),
+          strong("Device push token"),
+          t(" — an identifier Apple assigns so alerts can be delivered"),
         ],
         [
-          t("Your "),
-          strong("favourite team"),
+          strong("Favourite team"),
           t(" — the MLB team you selected in the app"),
         ],
         [
-          t("Your "),
-          strong("notification preferences"),
+          strong("Notification preferences"),
           t(" — whether you want Game Start and/or Game End alerts"),
         ],
       ),
       p(
         t(
-          "This information is sent to our notification service so we can alert you when your team's game starts or ends. We do not use it for advertising or to build a profile of you.",
+          "This information is used only to deliver those alerts. We do not use it for advertising or to build a profile of you.",
         ),
       ),
     ],
@@ -92,13 +84,17 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     blocks: [
       p(
         t(
-          "Your selected team and notification settings are stored locally on your device using standard iOS storage.",
+          "Your selected team, notification settings, and other in-app preferences (such as app icon) are stored locally on your device using standard iOS storage.",
         ),
       ),
-      p(t("If push notifications are disabled, this data never leaves your device.")),
       p(
         t(
-          "If push notifications are enabled, your favourite team and notification preferences are also sent to our notification service so alerts can be delivered correctly. Your device push token is stored there as well.",
+          "If push notifications are disabled, this information stays on your device.",
+        ),
+      ),
+      p(
+        t(
+          "If push notifications are enabled, your favourite team, notification preferences, and device push token are also sent to our notification service so alerts can be delivered correctly.",
         ),
       ),
     ],
@@ -108,10 +104,10 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     blocks: [
       p(
         t(
-          "Push notifications are optional. You can enable or disable them at any time in Pennant's Settings or in iOS Settings.",
+          "Push notifications are optional. You can turn them on or off anytime in Pennant Settings or iOS Settings.",
         ),
       ),
-      p(t("When enabled, Pennant sends two types of alerts only:")),
+      p(t("When enabled, Pennant sends only:")),
       ul(
         [strong("Game Start"), t(" — when your team's game begins")],
         [strong("Game End"), t(" — when your team's game finishes")],
@@ -120,22 +116,20 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
         t("We do not send marketing, promotional, or advertising notifications."),
       ),
       p(
-        t("Notifications are delivered through "),
-        strong("Apple's Push Notification service (APNs)"),
-        t(". Our notification service runs on "),
-        strong("Cloudflare"),
-        t(" at "),
-        code("notifications.pnnt.app"),
+        t(
+          "Notifications are delivered through Apple's Push Notification service (APNs). Our notification service runs on Cloudflare at ",
+        ),
+        link("notifications.pnnt.app", "https://notifications.pnnt.app"),
         t("."),
       ),
       p(
         t(
-          "If you turn notifications off, change your favourite team, or delete the app, we stop sending new alerts to your device. Stale device tokens are removed from our systems when Apple reports they are no longer valid.",
+          "If you turn notifications off or change your favourite team, we update or remove your registration so alerts match your settings. Uninstalling the app may not immediately notify us; we remove device tokens when Apple reports they are no longer valid.",
         ),
       ),
       p(
         t(
-          "Tapping a notification may open the relevant game in the app. Notification payloads include a game identifier for this purpose only.",
+          "Tapping a notification may open the relevant game in the app. Notification payloads include a game identifier for that purpose only.",
         ),
       ),
     ],
@@ -145,16 +139,16 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     blocks: [
       p(
         t("Pennant fetches publicly available baseball data from the MLB Stats API ("),
-        code("statsapi.mlb.com"),
+        link("statsapi.mlb.com", "https://statsapi.mlb.com"),
         t(
-          "). These requests contain no personal information, identifiers, or tracking parameters.",
+          "). Those requests do not include personal information, device push tokens, or tracking parameters.",
         ),
       ),
       p(
-        t("If you enable push notifications, Pennant also communicates with our notification service at "),
-        code("notifications.pnnt.app"),
+        t("If you enable push notifications, Pennant also communicates with "),
+        link("notifications.pnnt.app", "https://notifications.pnnt.app"),
         t(
-          " to register your device and preferences. These requests include your device push token, favourite team, and notification settings as described above.",
+          " to register your device and preferences. Those requests include your device push token, favourite team, and notification settings as described above.",
         ),
       ),
     ],
@@ -164,7 +158,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     blocks: [
       p(
         t(
-          "Pennant does not use analytics, advertising frameworks, or tracking of any kind. We do not fingerprint your device or monitor your usage.",
+          "Pennant does not use analytics, advertising frameworks, or tracking of any kind. We do not fingerprint your device or monitor how you use the app.",
         ),
       ),
     ],
@@ -172,18 +166,18 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
   {
     heading: "Third Parties",
     blocks: [
-      p(t("Pennant uses the following third-party services:")),
+      p(t("Pennant uses:")),
       ul(
         [
           strong("MLB Stats API"),
           t(
-            " — provides publicly available scores, schedules, and stats. No personal information is sent.",
+            " — public scores, schedules, and stats. No personal information is sent.",
           ),
         ],
         [
           strong("Apple Push Notification service (APNs)"),
           t(
-            " — delivers push notifications when you have opted in. Apple processes your device push token to deliver alerts.",
+            " — delivers alerts when you opt in. Apple processes your device push token to deliver them.",
           ),
         ],
         [
@@ -205,13 +199,13 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     blocks: [
       p(
         t(
-          "Pennant does not knowingly collect personal information such as name, email, or location from anyone. Push notifications are optional and require explicit permission through iOS. Because Pennant has no accounts and collects no identifying personal information, it is suitable for users of all ages.",
+          "Pennant does not knowingly collect names, emails, phone numbers, or location from anyone, including children. Optional push notifications use a device token and team preference as described above, and require your permission in iOS. Pennant has no accounts.",
         ),
       ),
     ],
   },
   {
-    heading: "Changes to This Policy",
+    heading: "Changes",
     blocks: [
       p(
         t(
@@ -224,9 +218,8 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     heading: "Contact",
     blocks: [
       p(
-        t("If you have questions about this policy, you can reach out at "),
+        t("Questions: "),
         link("hello@pnnt.app", "mailto:hello@pnnt.app"),
-        t("."),
       ),
     ],
   },

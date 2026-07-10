@@ -38,13 +38,18 @@ describe("PrivacyPage", () => {
     expect(list!.textContent).toMatch(/notification preferences/i);
   });
 
-  it("renders hostname references as code elements", () => {
+  it("renders hostname references as links", () => {
     render(<PrivacyPage />);
-    const codeElements = screen.getAllByText("notifications.pnnt.app");
-    expect(codeElements).toHaveLength(2);
-    codeElements.forEach((element) => {
-      expect(element.tagName).toBe("CODE");
+    const notificationLinks = screen.getAllByRole("link", {
+      name: "notifications.pnnt.app",
     });
-    expect(screen.getByText("statsapi.mlb.com").tagName).toBe("CODE");
+    expect(notificationLinks).toHaveLength(2);
+    notificationLinks.forEach((element) => {
+      expect(element).toHaveAttribute("href", "https://notifications.pnnt.app");
+    });
+    expect(screen.getByRole("link", { name: "statsapi.mlb.com" })).toHaveAttribute(
+      "href",
+      "https://statsapi.mlb.com",
+    );
   });
 });
