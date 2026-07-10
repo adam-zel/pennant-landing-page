@@ -1,4 +1,10 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { ASSETS } from "../../siteCopy";
 import { MOTION, prefersReducedMotion, TIMING } from "./heroLoadStoryboard";
 
@@ -6,10 +12,14 @@ type HeroLoadAnimationProps = {
   children: ReactNode;
 };
 
+const ICON_DROP_ANIMATION = "pennant-icon-drop-bounce";
+
 export function HeroLoadAnimation({ children }: HeroLoadAnimationProps) {
   const [mode, setMode] = useState<"animating" | "static">(() =>
     prefersReducedMotion() ? "static" : "animating",
   );
+  const [iconDropping, setIconDropping] = useState(false);
+  const iconRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     try {
@@ -18,25 +28,54 @@ export function HeroLoadAnimation({ children }: HeroLoadAnimationProps) {
         return;
       }
 
-      const cleanupTimer = window.setTimeout(() => {
+      // Apply the keyframe at iconStart with delay 0 — CSS animation-delay plus
+      // an off-screen from-state is skipped intermittently on mobile Safari.
+      const dropTimer = window.setTimeout(() => {
+        setIconDropping(true);
+      }, TIMING.iconStart);
+
+      const fallbackTimer = window.setTimeout(() => {
         setMode("static");
       }, TIMING.sequenceComplete);
 
       return () => {
-        window.clearTimeout(cleanupTimer);
+        window.clearTimeout(dropTimer);
+        window.clearTimeout(fallbackTimer);
       };
     } catch {
       setMode("static");
     }
   }, []);
 
+  useEffect(() => {
+    const icon = iconRef.current;
+    if (!icon || !iconDropping || mode !== "animating") return;
+
+    const onAnimationEnd = (event: AnimationEvent) => {
+      if (event.animationName !== ICON_DROP_ANIMATION) return;
+      setMode("static");
+    };
+
+    icon.addEventListener("animationend", onAnimationEnd);
+    return () => {
+      icon.removeEventListener("animationend", onAnimationEnd);
+    };
+  }, [iconDropping, mode]);
+
+  const className = [
+    "pennant-hero",
+    `pennant-hero--${mode}`,
+    mode === "animating" && iconDropping ? "pennant-hero--icon-dropping" : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <section
-      className={`pennant-hero pennant-hero--${mode}`}
+      className={className}
       aria-labelledby="pennant-hero-heading"
       style={
         {
-          "--icon-drop-delay": `${TIMING.iconStart}ms`,
           "--icon-drop-duration": `${MOTION.iconDropDurationMs}ms`,
           "--phone-duration": `${MOTION.phoneDurationMs}ms`,
           "--phone-ease": MOTION.phoneEase,
@@ -50,6 +89,7 @@ export function HeroLoadAnimation({ children }: HeroLoadAnimationProps) {
     >
       <div className="pennant-hero__icon-anchor">
         <img
+          ref={iconRef}
           src={ASSETS.stitchingIcon}
           alt=""
           className="pennant-hero__icon"

@@ -48,9 +48,14 @@
 
 .pennant-hero--animating .pennant-hero__icon-anchor .pennant-hero__icon {
   opacity: 0;
-  transform: translateY(calc(-45vh));
+}
+
+/* Applied after TIMING.iconStart via JS — no CSS animation-delay (Safari skips
+   delayed keyframes that begin off-screen on first mobile load). */
+.pennant-hero--animating.pennant-hero--icon-dropping
+  .pennant-hero__icon-anchor
+  .pennant-hero__icon {
   animation: pennant-icon-drop-bounce var(--icon-drop-duration, 900ms) forwards;
-  animation-delay: var(--icon-drop-delay, 1440ms);
 }
 
 @keyframes pennant-icon-drop-bounce {
