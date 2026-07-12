@@ -343,7 +343,7 @@
   margin-top: -3.25rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .pennant-feature-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -352,9 +352,12 @@
 .pennant-feature-grid__item {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
   align-items: flex-start;
   text-align: left;
+  gap: 1.5rem;
+  margin-inline: auto;
+  max-width: 17.375rem;
+  width: 100%;
 }
 
 .pennant-feature-grid__icon {
@@ -366,17 +369,21 @@
 
 .pennant-feature-grid__text {
   margin: 0;
+  width: 100%;
   font-family: "Inter", system-ui, sans-serif;
   font-size: 14px;
-  font-weight: 510;
-  font-variation-settings: "wght" 510;
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
   letter-spacing: -0.182px;
   line-height: 1.5;
-  text-wrap: balance;
+  text-wrap: pretty;
+  color: var(--pennant-cream-muted);
 }
 
 .pennant-feature-grid__lead {
   color: var(--pennant-cream);
+  font-weight: 510;
+  font-variation-settings: "wght" 510;
 }
 
 .pennant-feature-grid__body {
