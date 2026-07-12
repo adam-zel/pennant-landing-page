@@ -7,6 +7,9 @@
   --pennant-grid-line: rgba(254, 250, 224, 0.05);
   --pennant-qr-bg: #1d392a;
   --pennant-qr-border: rgba(254, 250, 224, 0.12);
+  --pennant-app-store-bg: #1d392a;
+  --pennant-app-store-bg-pressed: #0f1f17;
+  --pennant-app-store-border: rgba(254, 250, 224, 0.12);
   --pennant-page-gutter: clamp(1.25rem, 4vw, 2.5rem);
   --pennant-section-gap: clamp(4rem, 10vw, 7rem);
   --pennant-content-max: 976px;
@@ -200,9 +203,11 @@ body {
   .pennant-hero--animating .pennant-hero__phone,
   .pennant-hero--animating .pennant-hero__icon,
   .pennant-hero--animating .pennant-hero-body,
+  .pennant-hero--animating .pennant-hero__app-store,
   .pennant-hero--static .pennant-hero__phone,
   .pennant-hero--static .pennant-hero__icon,
   .pennant-hero--static .pennant-hero-body,
+  .pennant-hero--static .pennant-hero__app-store,
   .pennant-scroll-reveal {
     opacity: 1;
     transform: none;

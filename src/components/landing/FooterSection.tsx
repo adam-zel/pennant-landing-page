@@ -1,5 +1,6 @@
 import { ASSETS, FOOTER } from "../../siteCopy";
 import { AnimatedDisplayTitle } from "./AnimatedDisplayTitle";
+import { AppStoreButton } from "./AppStoreButton";
 import { QrLink } from "./QrLink";
 import { ScrollReveal } from "./ScrollReveal";
 
@@ -22,6 +23,7 @@ export function FooterSection() {
           variant="footer"
           trigger="inView"
         />
+        <AppStoreButton className="pennant-footer__app-store" />
         <QrLink
           imageSrc={ASSETS.qrCode}
           className="pennant-footer__qr"

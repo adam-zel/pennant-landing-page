@@ -11,6 +11,8 @@ export const HERO_BODY_COPY =
 
 export const APP_STORE_LINK_LABEL = "Download on the App Store";
 
+export const APP_STORE_BUTTON_LABEL = "Open App Store";
+
 export const FEATURES = {
   daily: {
     title: "Your team, every day",
