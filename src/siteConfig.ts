@@ -1,5 +1,5 @@
 const DEV_APP_STORE_URL =
-  "https://apps.apple.com/app/pennant/id0000000000";
+  "https://apps.apple.com/au/app/pennant/id6762081750";
 
 function resolveAppStoreUrl(): string {
   const fromEnv = import.meta.env.VITE_APP_STORE_URL?.trim();
