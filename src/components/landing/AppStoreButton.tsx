@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react";
+import { openAppStoreFromInAppBrowser } from "../../openAppStore";
 import { siteConfig } from "../../siteConfig";
 import { APP_STORE_BUTTON_LABEL } from "../../siteCopy";
 
@@ -24,10 +26,19 @@ function AppleLogo() {
 }
 
 export function AppStoreButton({ className = "" }: AppStoreButtonProps) {
+  const href = siteConfig.appStoreUrl;
+
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (openAppStoreFromInAppBrowser(href)) {
+      event.preventDefault();
+    }
+  }
+
   return (
     <a
-      href={siteConfig.appStoreUrl}
+      href={href}
       className={`pennant-app-store-button ${className}`.trim()}
+      onClick={handleClick}
     >
       <AppleLogo />
       <span className="pennant-app-store-button__label">
