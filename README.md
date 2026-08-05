@@ -50,3 +50,20 @@ This site is a static Vite build. Use **[Cloudflare Pages](https://developers.cl
 Optional: install [Wrangler](https://developers.cloudflare.com/workers/wrangler/) and run `npx wrangler pages deploy dist` for manual uploads without Git.
 
 **Wrangler / Workers Static Assets:** If your build uses `wrangler deploy` with `assets.not_found_handling: "single-page-application"`, do **not** add a catch-all `/* → /index.html` rule in `_redirects` — Cloudflare rejects it as an infinite loop. SPA fallback is already handled by that Wrangler setting.
+
+## Deploy via GitHub Actions (pennt.app)
+
+Production deploys run from `.github/workflows/deploy.yml` on pushes to `main`. Add these repository secrets first:
+
+| Secret | Where to get it |
+|--------|-----------------|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard → My Profile → API Tokens → create token with **Workers Scripts: Edit** and **Account Settings: Read** |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → any zone → Overview → Account ID (right column) |
+
+`wrangler.jsonc` binds `pennt.app` and `www.pennt.app` as custom domains on the `pennant` Worker. After secrets are set, merge to `main` or run the workflow manually from the Actions tab.
+
+Manual deploy from your machine:
+
+```bash
+npm run deploy
+```
